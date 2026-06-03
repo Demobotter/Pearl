@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "properties": {
+    "senior_user_id": {
+      "type": "string"
+    },
+    "week_start": {
+      "type": "string",
+      "description": "ISO date of the Monday starting this week"
+    },
+    "week_end": {
+      "type": "string"
+    },
+    "checks_run": {
+      "type": "number",
+      "default": 0
+    },
+    "conversations_count": {
+      "type": "number",
+      "default": 0
+    },
+    "flags_raised": {
+      "type": "number",
+      "default": 0
+    },
+    "high_risk_count": {
+      "type": "number",
+      "default": 0
+    },
+    "overall_risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "low"
+    },
+    "summary_text": {
+      "type": "string",
+      "description": "AI-generated plain-English summary for the family"
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key things that happened this week"
+    },
+    "sent_to_family": {
+      "type": "boolean",
+      "default": false
+    },
+    "sent_date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "senior_user_id",
+    "week_start"
+  ],
+  "name": "WeeklySummary"
+}

@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "properties": {
+    "senior_user_id": {
+      "type": "string"
+    },
+    "family_link_id": {
+      "type": "string"
+    },
+    "trigger_type": {
+      "type": "string",
+      "enum": [
+        "message_check",
+        "chat_flag",
+        "romance_pattern",
+        "payment_request",
+        "weekly_summary"
+      ]
+    },
+    "trigger_entity_id": {
+      "type": "string",
+      "description": "ID of the MessageCheck or ChatMessage that triggered this"
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "description": "Plain-language summary for the family"
+    },
+    "escalation_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Suggested next steps for the family"
+    },
+    "family_notified": {
+      "type": "boolean",
+      "default": false
+    },
+    "family_notified_date": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "seen",
+        "resolved"
+      ],
+      "default": "new"
+    },
+    "resolved_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "senior_user_id",
+    "trigger_type",
+    "risk_level",
+    "title"
+  ],
+  "name": "Alert"
+}

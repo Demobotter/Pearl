@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "properties": {
+    "family_user_id": {
+      "type": "string",
+      "description": "ID of the family member user"
+    },
+    "senior_user_id": {
+      "type": "string",
+      "description": "ID of the senior user being protected"
+    },
+    "senior_name": {
+      "type": "string",
+      "description": "Display name for the senior (e.g. Mum, Dad, Margaret)"
+    },
+    "consent_given": {
+      "type": "boolean",
+      "description": "Whether the senior has consented to family monitoring",
+      "default": false
+    },
+    "consent_date": {
+      "type": "string",
+      "description": "Date consent was given"
+    },
+    "alert_on_high_risk": {
+      "type": "boolean",
+      "default": true
+    },
+    "alert_on_medium_risk": {
+      "type": "boolean",
+      "default": false
+    },
+    "weekly_summary_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "family_email": {
+      "type": "string",
+      "description": "Email to send alerts and weekly summaries to"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "paused"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "family_user_id",
+    "senior_user_id"
+  ],
+  "name": "FamilyLink"
+}

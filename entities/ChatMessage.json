@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "properties": {
+    "senior_user_id": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "user",
+        "pearl"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "risk_flag": {
+      "type": "string",
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "default": "none",
+      "description": "If Pearl detected a concerning pattern in this exchange"
+    },
+    "risk_category": {
+      "type": "string",
+      "description": "e.g. romance_scam, payment_request, tech_support, investment"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Groups messages into conversation sessions"
+    }
+  },
+  "required": [
+    "senior_user_id",
+    "role",
+    "content"
+  ],
+  "name": "ChatMessage"
+}

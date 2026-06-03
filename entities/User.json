@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "senior",
+        "family"
+      ],
+      "description": "Role of the user: senior (older adult using Pearl), family (adult child/carer paying for protection), or admin"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "date_of_birth": {
+      "type": "string"
+    },
+    "profile_photo": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "role"
+  ]
+}

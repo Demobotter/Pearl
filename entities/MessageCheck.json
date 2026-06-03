@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "properties": {
+    "senior_user_id": {
+      "type": "string"
+    },
+    "message_type": {
+      "type": "string",
+      "enum": [
+        "text_whatsapp",
+        "email",
+        "online_relationship",
+        "phone_call",
+        "investment_offer",
+        "other"
+      ]
+    },
+    "submitted_content": {
+      "type": "string",
+      "description": "The text or description the senior submitted for checking"
+    },
+    "screenshot_url": {
+      "type": "string",
+      "description": "URL of uploaded screenshot if provided"
+    },
+    "ai_verdict": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "caution",
+        "danger"
+      ]
+    },
+    "risk_score": {
+      "type": "number",
+      "description": "0-100 risk score from AI analysis"
+    },
+    "ai_summary": {
+      "type": "string",
+      "description": "Plain-language explanation of the verdict"
+    },
+    "flagged_signals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of specific red flags detected"
+    },
+    "ai_advice": {
+      "type": "string",
+      "description": "Recommended action for the senior"
+    },
+    "family_notified": {
+      "type": "boolean",
+      "default": false
+    },
+    "family_notified_date": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "senior_user_id",
+    "submitted_content"
+  ],
+  "name": "MessageCheck"
+}
